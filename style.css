@@ -1,0 +1,135 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background: linear-gradient(
+        135deg,
+        #6a11cb,
+        #2575fc
+    );
+    min-height:100vh;
+    color:white;
+}
+
+header{
+    text-align:center;
+    padding:50px 20px;
+}
+
+header h1{
+    font-size:3rem;
+}
+
+header p{
+    opacity:.8;
+}
+
+section{
+    width:90%;
+    max-width:1200px;
+    margin:auto;
+}
+
+.materi,
+.calculator,
+.contoh{
+    background:rgba(255,255,255,0.1);
+    backdrop-filter: blur(12px);
+
+    margin-bottom:30px;
+
+    padding:30px;
+
+    border-radius:20px;
+
+    box-shadow:0 8px 20px rgba(0,0,0,.2);
+}
+
+.materi h2,
+.calculator h2,
+.contoh h2{
+    margin-bottom:20px;
+}
+
+.materi ul{
+    margin-top:10px;
+    margin-left:20px;
+}
+
+.input-group{
+    display:flex;
+    gap:15px;
+    flex-wrap:wrap;
+}
+
+input{
+    flex:1;
+    min-width:200px;
+
+    padding:15px;
+
+    border:none;
+
+    border-radius:12px;
+}
+
+button{
+    padding:15px 30px;
+
+    border:none;
+
+    border-radius:12px;
+
+    cursor:pointer;
+
+    background:#ffcc00;
+
+    font-weight:bold;
+
+    transition:.3s;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+#hasil{
+    margin-top:30px;
+}
+
+.hasil-box{
+    background:white;
+    color:black;
+
+    padding:20px;
+
+    border-radius:15px;
+
+    margin-top:15px;
+}
+
+.tree{
+    margin-top:15px;
+    font-family:monospace;
+    white-space:pre-wrap;
+}
+
+.card{
+    background:white;
+    color:black;
+
+    margin-top:15px;
+
+    padding:20px;
+
+    border-radius:15px;
+}
+
+footer{
+    text-align:center;
+    padding:30px;
+}

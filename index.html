@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MathDiskrit - Belajar FPB Interaktif</title>
+    <style>
+        /* --- CORE CONFIG & COLOR PALETTE --- */
+        :root {
+            --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --primary: #818cf8;
+            --accent: #22d3ee;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            color: var(--text-main);
+            min-height: 100vh;
+            padding: 2rem 1rem;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        /* --- LAYOUT GRID --- */
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        @media (min-width: 768px) {
+            .grid {
+                grid-template-columns: 1.2fr 1fr;
+            }
+        }
+
+        /* --- CARD STYLE (GLASSMORPHISM EFFECT) --- */
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 0.5rem;
+        }
+
+        /* --- MATERI SECTION --- */
+        .materi p {
+            margin-bottom: 1rem;
+            color: var(--text-muted);
+        }
+
+        .materi ul {
+            margin-left: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-muted);
+        }
+
+        /* --- SOAL LATIHAN --- */
+        .soal-item {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            border-left: 4px solid var(--primary);
+        }
+
+        .btn-solve {
+            background: transparent;
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            padding: 0.3rem 0.8rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            margin-top: 0.5rem;
+            transition: 0.3s;
+        }
+
+        .btn-solve:hover {
+            background: var(--accent);
+            color: #0f172a;
+        }
+
+        /* --- CALCULATOR FORM --- */
+        .input-group {
+            margin-bottom: 1.2rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        input {
+            width: 100%;
+            padding: 0.8rem;
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: white;
+            font-size: 1rem;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 10px rgba(34, 211, 238, 0.2);
+        }
+
+        .btn-calc {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, var(--primary) 0%, #6366f1 100%);
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-calc:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(129, 140, 248, 0.4);
+        }
+
+        /* --- RESULTS & TREE --- */
+        #result-box {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            background: rgba(34, 211, 238, 0.1);
+            border-radius: 8px;
+            border: 1px solid var(--accent);
+            display: none;
+        }
+
+        .tree-container {
+            display: flex;
+            justify-content: space-around;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .tree {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.02);
+            padding: 1rem;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            min-width: 140px;
+        }
+
+        .tree h4 {
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .node {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 5px 0;
+            font-size: 0.9rem;
+        }
+
+        .branch {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            width: 100%;
+            position: relative;
+        }
+
+        .branch::before {
+            content: "∧";
+            color: var(--primary);
+            display: block;
+            font-size: 0.8rem;
+        }
+
+        .factor-prime {
+            color: #f43f5e;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>MathDiskrit: FPB Generator</h1>
+        <p style="color: var(--text-muted)">Media Pembelajaran Faktor Persekutuan Terbesar Efektif & Interaktif</p>
+    </header>
+
+    <div class="grid">
+        <div class="left-col">
+            <div class="card materi" style="margin-bottom: 2rem;">
+                <h2>Pengantar FPB</h2>
+                <p><strong>Faktor Persekutuan Terbesar (FPB)</strong> dari dua atau lebih bilangan adalah bilangan bulat positif terbesar yang dapat membagi habis bilangan-bilangan tersebut tanpa sisa.</p>
+                <p>Dalam Matematika Diskrit, FPB sangat penting untuk konsep Teori Bilangan, Kriptografi (seperti algoritma RSA), dan penyederhanaan pecahan.</p>
+                <p>Metode yang sering digunakan:</p>
+                <ul>
+                    <li><strong>Pohon Faktor (Faktorisasi Prima):</strong> Memecah bilangan menjadi perkalian faktor-faktor primanya.</li>
+                    <li><strong>Algoritma Euklides:</strong> Metode pembagian berulang yang sangat efisien untuk komputer.</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h2>5 Contoh Soal Latihan</h2>
+                <div id="soal-list">
+                    </div>
+            </div>
+        </div>
+
+        <div class="right-col">
+            <div class="card" style="position: sticky; top: 2rem;">
+                <h2>Kalkulator & Pohon Faktor</h2>
+                <div class="input-group">
+                    <label for="num1">Bilangan Pertama (A)</label>
+                    <input type="number" id="num1" placeholder="Contoh: 24" min="1">
+                </div>
+                <div class="input-group">
+                    <label for="num2">Bilangan Kedua (B)</label>
+                    <input type="number" id="num2" placeholder="Contoh: 60" min="1">
+                </div>
+                <button class="btn-calc" onclick="hitungFPB()">Hitung & Generate Pembahasan</button>
+
+                <div id="result-box">
+                    <p id="fpb-text" style="font-size: 1.1rem; font-weight: bold;"></p>
+                    <p id="faktorisasi-text" style="margin-top: 0.5rem; font-size: 0.9rem; color: var(--text-muted);"></p>
+                    
+                    <div class="tree-container" id="tree-output">
+                        </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // --- DATA 5 CONTOH SOAL ---
+    const daftarSoal = [
+        { a: 12, b: 18, teks: "Berapakah FPB dari 12 dan 18?" },
+        { a: 24, b: 36, teks: "Tentukan FPB dari bilangan 24 dan 36!" },
+        { a: 45, b: 60, teks: "Carilah nilai FPB dari 45 dan 60 menggunakan faktorisasi prima." },
+        { a: 50, b: 75, teks: "Berapa FPB dari angka jualan 50 dan 75?" },
+        { a: 18, b: 42, teks: "Hitunglah nilai FPB terkini dari 18 dan 42!" }
+    ];
+
+    // Render Soal Otomatis ke HTML
+    const soalContainer = document.getElementById('soal-list');
+    daftarSoal.forEach((soal, index) => {
+        soalContainer.innerHTML += `
+            <div class="soal-item">
+                <p><strong>Soal ${index + 1}:</strong> ${soal.teks}</p>
+                <button class="btn-solve" onclick="isiKalkulator(${soal.a}, ${soal.b})">Uji di Kalkulator</button>
+            </div>
+        `;
+    });
+
+    function isiKalkulator(a, b) {
+        document.getElementById('num1').value = a;
+        document.getElementById('num2').value = b;
+        hitungFPB();
+        window.scrollTo({ top: 0, behavior: 'smooth' }); // Auto scroll ke kalkulator di mobile
+    }
+
+    // --- ALGORITMA UTAMA ---
+    function hitungFPB() {
+        const val1 = parseInt(document.getElementById('num1').value);
+        const val2 = parseInt(document.getElementById('num2').value);
+
+        if (isNaN(val1) || isNaN(val2) || val1 < 1 || val2 < 1) {
+            alert("Harap masukkan dua bilangan bulat positif yang valid!");
+            return;
+        }
+
+        // Cari FPB dengan Algoritma Euklides
+        const fpbResult = cariFPB(val1, val2);
+
+        // Cari Faktorisasi Prima untuk Pohon Faktor
+        const prima1 = dapatkanFaktorisasi(val1);
+        const prima2 = dapatkanFaktorisasi(val2);
+
+        // Menampilkan Text Hasil
+        document.getElementById('result-box').style.display = 'block';
+        document.getElementById('fpb-text').innerHTML = `Hasil: FPB(${val1}, ${val2}) = <span style="color: var(--accent)">${fpbResult}</span>`;
+        
+        document.getElementById('faktorisasi-text').innerHTML = `
+            <strong>Faktorisasi Prima:</strong><br>
+            ${val1} = ${formatFaktorisasi(prima1)}<br>
+            ${val2} = ${formatFaktorisasi(prima2)}
+        `;
+
+        // Render Pohon Faktor Visual
+        const treeOutput = document.getElementById('tree-output');
+        treeOutput.innerHTML = ''; // Reset
+        treeOutput.appendChild(buatVisualPohon(val1));
+        treeOutput.appendChild(buatVisualPohon(val2));
+    }
+
+    function cariFPB(a, b) {
+        while (b) {
+            let t = b;
+            b = a % b;
+            a = t;
+        }
+        return a;
+    }
+
+    function dapatkanFaktorisasi(n) {
+        let faktor = [];
+        let d = 2;
+        while (n > 1) {
+            while (n % d === 0) {
+                faktor.push(d);
+                n /= d;
+            }
+            d++;
+        }
+        return faktor;
+    }
+
+    function formatFaktorisasi(faktorArr) {
+        if (faktorArr.length === 0) return "1";
+        const counts = {};
+        faktorArr.forEach(x => { counts[x] = (counts[x] || 0) + 1; });
+        return Object.keys(counts).map(key => `${key}<sup>${counts[key]}</sup>`).join(' × ');
+    }
+
+    // --- GENERATOR POHON AKAR (HTML RENDERING) ---
+    function buatVisualPohon(num) {
+        const treeDiv = document.createElement('div');
+        treeDiv.className = 'tree';
+        treeDiv.innerHTML = `<h4>Pohon ${num}</h4>`;
+
+        let current = num;
+        let d = 2;
+        let htmlContent = `<div class="node"><strong>${current}</strong>`;
+
+        while (current > 1 && !isPrima(current)) {
+            while (current % d !== 0) {
+                d++;
+            }
+            let sisa = current / d;
+            
+            htmlContent += `
+                <div class="branch"></div>
+                <div style="display: flex; gap: 20px;">
+                    <span class="factor-prime">${d}</span>
+                    <span style="font-weight: bold; color: var(--text-muted);">${sisa}</span>
+                </div>
+            `;
+            current = sisa;
+            d = 2; // reset pembagi prima
+        }
+        
+        htmlContent += `</div>`;
+        treeDiv.innerHTML += htmlContent;
+        return treeDiv;
+    }
+
+    function isPrima(n) {
+        if (n < 2) return false;
+        for (let i = 2; i <= Math.sqrt(n); i++) {
+            if (n % i === 0) return false;
+        }
+        return true;
+    }
+</script>
+
+</body>
+</html>
